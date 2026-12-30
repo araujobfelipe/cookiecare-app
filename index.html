@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>CookieCare • Home, Diário, Saúde & Nutri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"] {
+    --bg: #090D12;
+    --glass: rgba(20, 29, 40, 0.78);
+    --glass-strong: rgba(28, 39, 54, 0.94);
+    --border: rgba(255, 255, 255, 0.13);
+    --shine: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --shell: linear-gradient(180deg, rgba(16, 23, 32, 0.88) 0%, rgba(9, 13, 18, 0.98) 100%);
+    --glow: radial-gradient(circle at 18% 8%, rgba(45, 212, 191, 0.15), transparent 42%), radial-gradient(circle at 86% 18%, rgba(96, 165, 250, 0.14), transparent 46%), var(--bg);
+    --text: #F1F5F9; --muted: #94A3B8;
+    --teal: #2DD4BF; --teal-s: rgba(45, 212, 191, 0.16);
+    --amber: #FBBF24; --amber-s: rgba(251, 191, 36, 0.16);
+    --red: #F87171; --red-s: rgba(248, 113, 113, 0.18);
+    --blue: #60A5FA; --blue-s: rgba(96, 165, 250, 0.16);
+    --card-f: linear-gradient(125deg, #1E293B 0%, #334155 28%, #0F172A 56%, #475569 80%, #1E293B 100%);
+    --card-b: linear-gradient(145deg, #16202C 0%, #0D131A 62%, #1E293B 100%);
+    --scrim: rgba(6, 10, 15, 0.62);
+    --nav: rgba(16, 23, 32, 0.9); --sheet: rgba(15, 22, 31, 0.98);
+  }
+  :root[data-theme="light"] {
+    --bg: #E8F0F5;
+    --glass: rgba(255, 255, 255, 0.8);
+    --glass-strong: rgba(255, 255, 255, 0.95);
+    --border: rgba(15, 23, 42, 0.11);
+    --shine: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --shell: linear-gradient(180deg, rgba(244, 248, 252, 0.9) 0%, rgba(232, 240, 245, 0.98) 100%);
+    --glow: radial-gradient(circle at 15% 10%, rgba(13, 148, 136, 0.16), transparent 44%), radial-gradient(circle at 88% 16%, rgba(59, 130, 246, 0.14), transparent 46%), var(--bg);
+    --text: #0F172A; --muted: #475569;
+    --teal: #0F766E; --teal-s: rgba(13, 148, 136, 0.14);
+    --amber: #B45309; --amber-s: rgba(245, 158, 11, 0.16);
+    --red: #B91C1C; --red-s: rgba(239, 68, 68, 0.14);
+    --blue: #1D4ED8; --blue-s: rgba(59, 130, 246, 0.14);
+    --card-f: linear-gradient(125deg, #CBD5E1 0%, #F1F5F9 28%, #94A3B8 56%, #E2E8F0 82%, #CBD5E1 100%);
+    --card-b: linear-gradient(145deg, #E2E8F0 0%, #CBD5E1 60%, #94A3B8 100%);
+    --scrim: rgba(15, 23, 42, 0.72);
+    --nav: rgba(255, 255, 255, 0.9); --sheet: rgba(248, 251, 254, 0.98);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--glow); color: var(--text); display: flex; justify-content: center; min-height: 100vh; font-variant-numeric: tabular-nums; }
+  .shell { width: 100%; max-width: 440px; min-height: 100vh; background: var(--shell); border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding-bottom: 98px; }
+  .topbar { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--nav); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+  .brand { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { font-size: 11px; color: var(--muted); }
+  .btn { border: 1px solid var(--border); background: var(--glass); color: var(--text); border-radius: 11px; padding: 7px 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .btn.primary { background: var(--teal); color: #04211E; border-color: transparent; }
+  .btn.danger { background: var(--red-s); color: var(--red); border-color: rgba(239,68,68,0.35); }
+  .icon-gear { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass); color: var(--text); font-size: 17px; cursor: pointer; }
+
+  .view { display: none; padding: 14px 16px; }
+  .view.active { display: block; }
+  .card { background: var(--glass); border: 1px solid var(--border); box-shadow: var(--shine); border-radius: 18px; padding: 13px; margin-bottom: 11px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .title { font-size: 13.5px; font-weight: 800; }
+  .muted { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--border); }
+  .tag.teal { background: var(--teal-s); color: var(--teal); border-color: transparent; }
+  .tag.amber { background: var(--amber-s); color: var(--amber); border-color: transparent; }
+  .tag.red { background: var(--red-s); color: var(--red); border-color: transparent; }
+  .tag.blue { background: var(--blue-s); color: var(--blue); border-color: transparent; }
+  .val-note { margin-top: 7px; padding: 7px 10px; border-radius: 11px; background: var(--amber-s); border: 1px solid rgba(251,191,36,0.35); font-size: 11.5px; color: var(--amber); font-weight: 600; }
+
+  /* Card metalizado limpo (sem tags de 3D) */
+  .stage { perspective: 1200px; isolation: isolate; margin-bottom: 10px; }
+  .metal { position: relative; width: 100%; height: 214px; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); cursor: pointer; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,0.28); color: #F8FAFC; }
+  .front { background: var(--card-f); transform: rotateY(0deg) translateZ(1px); z-index: 2; }
+  .back { background: var(--card-b); transform: rotateY(180deg) translateZ(1px); z-index: 1; }
+  .scrim { height: 100%; padding: 18px; background: var(--scrim); display: flex; flex-direction: column; justify-content: space-between; }
+  .front-top { display: flex; align-items: center; gap: 13px; }
+  .photo-box { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .front-top h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
+  .front-desc { font-size: 12.5px; color: #E2E8F0; font-weight: 600; margin-top: 3px; }
+  .front-doc { font-size: 12px; letter-spacing: 0.04em; color: #F1F5F9; font-weight: 700; }
+
+  .tabs { display: flex; gap: 4px; background: var(--glass); padding: 4px; border-radius: 13px; border: 1px solid var(--border); margin-bottom: 11px; overflow-x: auto; }
+  .tabs button { flex: 1; white-space: nowrap; border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
+  .tabs button.active { background: var(--glass-strong); color: var(--text); }
+
+  .month-hdr { font-size: 12px; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 6px; }
+  .chk-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 13px; border: 1px solid var(--border); background: var(--glass-strong); margin-bottom: 7px; }
+  .chk-row.done { opacity: 0.56; }
+  .chk-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--teal); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; color: #04211E; }
+  .chk-row.done .chk-box { background: var(--teal); }
+  .search { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font-family: inherit; font-size: 13px; margin-bottom: 9px; }
+
+  .nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 416px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px; border-radius: 20px; background: var(--nav); backdrop-filter: blur(18px); border: 1px solid var(--border); z-index: 30; }
+  .nav button { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 5px 0; border-radius: 12px; }
+  .nav button.active { color: var(--teal); background: var(--teal-s); }
+
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.58); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .backdrop.open { display: flex; }
+  .sheet { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: var(--sheet); border-top: 1px solid var(--border); border-radius: 24px 24px 0 0; padding: 16px 18px 26px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font-family: inherit; font-size: 13px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-row button { flex: 1; padding: 11px; border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer; }
+  .toast { position: fixed; top: 62px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #F8FAFC; border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 90; display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <div class="brand">CookieCare</div>
+      <div class="sub" id="topMeta">Spitz Alemão • 2,5 kg</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn primary" onclick="openContextAdd()">+ Novo</button>
+      <button class="icon-gear" onclick="openControlCenter()" title="Central de Controle">⚙️</button>
+    </div>
+  </header>
+  <div class="toast" id="toast"></div>
+
+  <!-- 1. HOME -->
+  <main class="view active" id="view-home">
+    <div class="stage">
+      <div class="metal" id="metalCard" onclick="flipCard()">
+        <div class="face front"><div class="scrim">
+          <div class="front-top">
+            <div class="photo-box" id="cardPhoto">🐶</div>
+            <div>
+              <h1 id="cardName">Cookie</h1>
+              <div class="front-desc" id="cardDesc">Spitz Alemão | Lulu da Pomerânia (anão) | 2,5 kg</div>
+            </div>
+          </div>
+          <div class="row front-doc">
+            <span id="cardRga">RGA DYQ.0T70.C-CE</span>
+            <span style="font-size:11px;opacity:.85;">Toque para verso</span>
+          </div>
+        </div></div>
+        <div class="face back"><div class="scrim">
+          <div class="muted" style="color:#CBD5E1;font-weight:700;">IDENTIFICAÇÃO</div>
+          <div style="font-size:13px;line-height:1.7;">
+            <div>Microchip: <strong id="backChip">963003100712388</strong></div>
+            <div>Tutores: <strong id="backGuardians">Camila & Felipe</strong></div>
+            <div>Contatos: <strong id="backPhones">(85) 99732-8802 / (85) 99601-0564</strong></div>
+          </div>
+          <div class="muted" style="color:#CBD5E1;">Toque para frente</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:11px;gap:8px;">
+      <button class="btn" style="flex:1;" onclick="document.getElementById('petPhotoInput').click()">📷 Subir foto do card</button>
+      <button class="btn danger" style="flex:1;" onclick="openSosSheet()">🩺 SOS / Contatos Médicos</button>
+      <input type="file" id="petPhotoInput" accept="image/*" style="display:none;" onchange="uploadPetPhoto(event)" />
+    </div>
+
+    <div class="tabs" id="homeTabs">
+      <button class="active" data-h="hoje" onclick="setHomeTab('hoje',this)">Hoje</button>
+      <button data-h="agenda" onclick="setHomeTab('agenda',this)">Próximos Compromissos</button>
+    </div>
+    <div id="homeContent"></div>
+  </main>
+
+  <!-- 2. DIÁRIO -->
+  <main class="view" id="view-diario">
+    <input class="search" id="diaryQ" placeholder="Buscar no diário (sintomas, exames, validação)..." oninput="renderDiary()" />
+    <div class="tabs" id="diaryTabs">
+      <button class="active" data-f="all" onclick="setDiaryFilter('all',this)">Todos</button>
+      <button data-f="review" onclick="setDiaryFilter('review',this)">⚠️ Validar</button>
+      <button data-f="consulta" onclick="setDiaryFilter('consulta',this)">Consultas</button>
+      <button data-f="episodio" onclick="setDiaryFilter('episodio',this)">Crises</button>
+      <button data-f="exame" onclick="setDiaryFilter('exame',this)">Exames</button>
+      <button data-f="passeio" onclick="setDiaryFilter('passeio',this)">Passeios</button>
+    </div>
+    <div id="diaryList"></div>
+  </main>
+
+  <!-- 3. SAÚDE -->
+  <main class="view" id="view-saude">
+    <div class="tabs" id="saudeTabs">
+      <button class="active" data-s="peso" onclick="setSaudeTab('peso',this)">Peso</button>
+      <button data-s="meds" onclick="setSaudeTab('meds',this)">Meds</button>
+      <button data-s="vac" onclick="setSaudeTab('vac',this)">Vacinas</button>
+      <button data-s="par" onclick="setSaudeTab('par',this)">Parasitas</button>
+    </div>
+    <div id="saudeContent"></div>
+  </main>
+
+  <!-- 4. NUTRI -->
+  <main class="view" id="view-nutri">
+    <div class="row" style="margin-bottom:10px;">
+      <span class="title">🍽️ Planos Alimentares</span>
+      <button class="btn primary" onclick="editDiet()">+ Nova Dieta</button>
+    </div>
+    <div id="dietsList"></div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;"><span class="title">🚫 Restrições</span><button class="btn" onclick="editRestriction()">+ Item</button></div>
+      <div id="restrictionsList"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;"><span class="title">🥣 Histórico Alimentar</span><button class="btn" onclick="editFoodLog()">+ Registro</button></div>
+      <div id="foodLogsList"></div>
+    </div>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-t="home" onclick="switchTab('home')"><span>🏠</span>Home</button>
+    <button data-t="diario" onclick="switchTab('diario')"><span>📖</span>Diário</button>
+    <button data-t="saude" onclick="switchTab('saude')"><span>🩺</span>Saúde</button>
+    <button data-t="nutri" onclick="switchTab('nutri')"><span>🥣</span>Nutri</button>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop" onclick="if(event.target.id==='backdrop')closeSheet()">
+  <div class="sheet">
+    <div class="row" style="margin-bottom:12px;"><span class="title" id="sheetTitle">Editar</span><button class="btn" onclick="closeSheet()">Fechar</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+const KEY = 'cookiecare_v3_state';
+const SYNC_KEY = 'cookiecare_v3_sync';
+const SEED = {
+  meta: { updatedAt: '2026-12-30T00:00:00.000Z' },
+  profile: {
+    name: 'Cookie', breed: 'Spitz Alemão', variant: 'Lulu da Pomerânia (anão)', sex: 'Macho',
+    rga: 'DYQ.0T70.C-CE', microchip: '963003100712388', photoUrl: '',
+    guardians: 'Camila & Felipe', phones: '(85) 99732-8802 / (85) 99601-0564',
+    alertBanner: 'Proibido frango e petiscos fora da AN. Óleo de linhaça em observação.'
+  },
+  sosMed: { name: 'Simeticona', dose: '8 gotas', frequency: 'Se necessário • Máx. 2x/dia', countToday: 0, validationNote: '' },
+  routineChecks: [
+    { id: 'rc1', shift: 'Manhã', title: 'Domperidona líquida', detail: '0,6 ml antes/junto à 1ª porção', done: false, review: false, validationNote: '' },
+    { id: 'rc2', shift: 'Manhã', title: 'Ômega 3 Essential + Manipulados', detail: '0,7 ml ômega + manipulados Dra. Anna', done: false, review: false, validationNote: '' },
+    { id: 'rc3', shift: 'Manhã', title: 'Porção 1 • AN Caseira (Peixe)', detail: '73,25 g (metade de 146,5 g/dia)', done: false, review: false, validationNote: '' },
+    { id: 'rc4', shift: 'Noite', title: 'Domperidona + Seretide + AN', detail: '73,25 g + passeio noturno', done: false, review: false, validationNote: '' }
+  ],
+  agenda: [
+    { id: 'ag1', date: '2026-12-29', title: 'Consulta Pneumologista', place: 'Avaliação respiratória', notes: 'Pigarro/obstrução persistente.', review: false, validationNote: '' },
+    { id: 'ag2', date: '2027-01-16', title: 'Reforço Vanguard Plus', place: 'Dra. Dayanne Noeme', notes: '', review: true, validationNote: 'Conferir data manuscrita na carteirinha.' }
+  ],
+  diets: [
+    { id: 'dt1', title: 'Alimentação Natural Caseira (Peixe)', status: 'Ativa', dailyGrams: '146,5 g/dia', portions: '2 porções (73,25 g manhã/noite)', prescriber: 'Dra. Anna Campana', details: 'Tilápia, arroz, chuchu + NutroPlus.', review: false, validationNote: '' },
+    { id: 'dt2', title: 'Suplementação com Óleo de Linhaça', status: 'Em observação', dailyGrams: 'Conforme rótulo', portions: 'Manhã', prescriber: 'Dra. Anna Campana', details: 'Coceira intensa nas orelhas em 20/11.', review: true, validationNote: 'Reavaliar tolerância antes de reintroduzir.' },
+    { id: 'dt3', title: 'Cardápio Anterior (Frango)', status: 'Suspensa', dailyGrams: '—', portions: '—', prescriber: 'Histórico', details: 'Suspenso por suspeita de hipersensibilidade.', review: false, validationNote: '' }
+  ],
+  restrictions: [
+    { id: 'r1', item: 'Frango', level: 'Proibido', reason: 'Hipersensibilidade / coceira', review: false, validationNote: '' },
+    { id: 'r2', item: 'Óleo de linhaça', level: 'Observação', reason: 'Coceira em 20/11', review: true, validationNote: 'Validar com Dra. Anna.' }
+  ],
+  foodLogs: [{ id: 'fl1', date: '2026-11-12', food: 'AN Peixe', qty: '146,5 g/dia', reaction: 'Boa aceitação fora de crise', review: false, validationNote: '' }],
+  weights: [
+    { id: 'w1', date: '2026-01-21', kg: 1.0, note: 'Vanguard', review: false, validationNote: '' },
+    { id: 'w2', date: '2026-05-03', kg: 2.0, note: 'Vet Max', review: false, validationNote: '' },
+    { id: 'w3', date: '2026-10-18', kg: 2.4, note: 'Gastro', review: false, validationNote: '' },
+    { id: 'w4', date: '2026-11-18', kg: 2.5, note: 'Nutri', review: false, validationNote: '' }
+  ],
+  medications: [
+    { id: 'm1', name: 'Domperidona Líquida', dose: '0,6 ml', frequency: '2x ao dia', shift: 'Manhã e Noite', status: 'Ativo', notes: '', review: false, validationNote: '' },
+    { id: 'm2', name: 'Ômega 3 Essential', dose: '0,7 ml', frequency: '1x ao dia', shift: 'Manhã', status: 'Ativo', notes: '', review: false, validationNote: '' },
+    { id: 'm3', name: 'Seretide', dose: '1 aplicação', frequency: '1x ao dia', shift: 'Noite', status: 'Ativo', notes: '', review: false, validationNote: '' },
+    { id: 'm4', name: 'Condroton 500 mg', dose: '1/2 cp', frequency: 'Suspenso 03/12', shift: 'Manhã', status: 'Suspenso', notes: '', review: true, validationNote: 'Divergência de dose inicial.' }
+  ],
+  vaccines: [
+    { id: 'v1', name: 'Vanguard Plus (Dose 1)', date: '2025-12-05', nextDate: '2025-12-26', batch: '014/24', vet: 'Dra. Lena Almeida', review: true, validationNote: 'Conferir data manuscrita.' },
+    { id: 'v2', name: 'ProHeart SR-12', date: '2026-05-23', nextDate: '2027-05-23', batch: 'Zoetis', vet: 'Dra. Dayanne Noeme', review: false, validationNote: '' }
+  ],
+  parasites: [
+    { id: 'p1', date: '2026-11-18', product: 'Vet Max Plus', doseIdeal: '2,5 ml', doseReal: '2,5 ml', nextDate: '2026-12-03', review: false, validationNote: '' },
+    { id: 'p2', date: '2026-12-03', product: 'Vet Max Plus (Rep.)', doseIdeal: '2,5 ml', doseReal: '1,0 ml', nextDate: '', review: true, validationNote: 'Ingestão abaixo do ideal.' }
+  ],
+  diary: [
+    { id: 'd1', date: '2026-12-28', category: 'episodio', title: 'Leve recusa alimentar & fezes pastosas', summary: 'Pré-consulta pneumologista.', photoData: '', review: false, validationNote: '' },
+    { id: 'd2', date: '2026-12-10', category: 'exame', title: 'Recoleta + RX pulmonar', summary: 'Sem colapso visível; fígado aumentado.', photoData: '', review: true, validationNote: 'Conferir laudo completo.' },
+    { id: 'd3', date: '2026-11-18', category: 'consulta', title: 'Retorno Nutrição', summary: 'Ajuste para 146,5 g/dia.', photoData: '', review: false, validationNote: '' }
+  ],
+  contacts: [
+    { id: 'c1', name: 'Vetlife 24h', role: 'Emergência', phone: '(85) 98662-4854', address: 'Fortaleza - CE', review: false, validationNote: '' },
+    { id: 'c2', name: 'Dra. Dayanne Noeme', role: 'Clínica Geral', phone: '(85) 99145-5472', address: 'Fortaleza - CE', review: false, validationNote: '' },
+    { id: 'c3', name: 'Dra. Amanda', role: 'Gastro', phone: '(11) 94204-7030', address: 'Teleatendimento', review: false, validationNote: '' },
+    { id: 'c4', name: 'Dra. Anna Campana', role: 'Nutri', phone: '(43) 99952-6545', address: 'Teleatendimento', review: false, validationNote: '' }
+  ]
+};
+
+let state = loadState();
+let currentTab = 'home', homeTab = 'hoje', saudeTab = 'peso', diaryFilter = 'all', flipped = false;
+
+function loadState() {
+  try { const r = localStorage.getItem(KEY); return r ? Object.assign(structuredClone(SEED), JSON.parse(r)) : structuredClone(SEED); }
+  catch { return structuredClone(SEED); }
+}
+function saveState() { state.meta.updatedAt = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(state)); renderAll(); }
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2600); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtDate = d => { if (!d) return '—'; const p = d.split('-'); return p.length===3 ? `${p[2]}/${p[1]}/${p[0]}` : d; };
+const valHtml = it => it.validationNote ? `<div class="val-note">⚠️ Validação: ${esc(it.validationNote)}</div>` : '';
+
+function latestWeightStr() {
+  const s = [...state.weights].sort((a,b)=>a.date.localeCompare(b.date));
+  return s.length ? `${String(s[s.length-1].kg).replace('.', ',')} kg` : '—';
+}
+function countReviews() {
+  return ['routineChecks','agenda','diets','restrictions','foodLogs','weights','medications','vaccines','parasites','diary','contacts']
+    .reduce((acc,k) => acc + (state[k]||[]).filter(x => x.review || x.validationNote).length, 0);
+}
+
+function renderAll() {
+  const p = state.profile, w = latestWeightStr();
+  document.getElementById('topMeta').textContent = `${p.breed} • ${w}`;
+  document.getElementById('cardName').textContent = p.name;
+  document.getElementById('cardDesc').textContent = `${p.breed} | ${p.variant} | ${w}`;
+  document.getElementById('cardRga').textContent = `RGA ${p.rga}`;
+  document.getElementById('cardPhoto').innerHTML = p.photoUrl ? `<img src="${esc(p.photoUrl)}" alt="Cookie" />` : '🐶';
+  document.getElementById('backChip').textContent = p.microchip;
+  document.getElementById('backGuardians').textContent = p.guardians;
+  document.getElementById('backPhones').textContent = p.phones;
+
+  renderHome(); renderDiary(); renderSaude(); renderNutri();
+}
+
+function renderHome() {
+  const el = document.getElementById('homeContent');
+  if (homeTab === 'hoje') {
+    const tot = state.routineChecks.length, done = state.routineChecks.filter(x=>x.done).length;
+    el.innerHTML = `
+      <div class="card">
+        <div class="row" style="margin-bottom:6px;"><span class="title">⚠️ Atenção</span><span class="tag amber">Validar: ${countReviews()}</span></div>
+        <div class="muted" style="color:var(--text);">${esc(state.profile.alertBanner)}</div>
+      </div>
+      <div class="card" style="background:var(--teal-s);">
+        <div class="row">
+          <div><div class="title">SOS: ${esc(state.sosMed.name)} (${esc(state.sosMed.dose)})</div><div class="muted">${esc(state.sosMed.frequency)}</div></div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn" onclick="stepSos(-1)">−</button><strong>${state.sosMed.countToday||0}</strong><button class="btn" onclick="stepSos(1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;"><span class="title">Checklist (${done}/${tot})</span><button class="btn primary" onclick="editRoutine()">+ Item</button></div>
+        ${state.routineChecks.map(r => `<div class="chk-row ${r.done?'done':''}"><div class="chk-box" onclick="toggleCheck('${r.id}')">${r.done?'✓':''}</div><div style="flex:1;" onclick="toggleCheck('${r.id}')"><span class="tag">${esc(r.shift)}</span> <strong>${esc(r.title)}</strong><div class="muted">${esc(r.detail)}</div>${valHtml(r)}</div><button class="btn" onclick="editRoutine('${r.id}')">Editar</button></div>`).join('')}
+      </div>`;
+  } else {
+    el.innerHTML = `<div class="row" style="margin-bottom:8px;"><span class="title">Próximos Compromissos</span><button class="btn primary" onclick="editAgenda()">+ Agendar</button></div>` +
+      [...state.agenda].sort((a,b)=>a.date.localeCompare(b.date)).map(a => `<div class="card"><div class="row"><span class="tag teal">${fmtDate(a.date)}</span><button class="btn" onclick="editAgenda('${a.id}')">Editar</button></div><div style="font-weight:800;margin-top:4px;">${esc(a.title)}</div><div class="muted">${esc(a.place)} ${a.notes?'• '+esc(a.notes):''}</div>${valHtml(a)}</div>`).join('');
+  }
+}
+
+function renderDiary() {
+  const q = (document.getElementById('diaryQ').value||'').toLowerCase();
+  const items = [...state.diary].sort((a,b)=>b.date.localeCompare(a.date)).filter(d => {
+    const ok = diaryFilter==='all' ? true : (diaryFilter==='review' ? (d.review||d.validationNote) : d.category===diaryFilter);
+    return ok && (d.title+d.summary+(d.validationNote||'')).toLowerCase().includes(q);
+  });
+  const groups = {};
+  items.forEach(d => { const m = (d.date||'0000-00').slice(0,7); (groups[m] = groups[m]||[]).push(d); });
+  document.getElementById('diaryList').innerHTML = Object.keys(groups).sort().reverse().map(m => `
+    <div class="month-hdr">${m}</div>
+    ${groups[m].map(d => `<div class="card"><div class="row"><div><span class="tag blue">${fmtDate(d.date)}</span> <span class="tag">${esc(d.category)}</span></div><button class="btn" onclick="editDiary('${d.id}')">Editar</button></div><div style="font-weight:800;margin-top:5px;">${esc(d.title)}</div><div class="muted">${esc(d.summary)}</div>${d.photoData?`<img src="${d.photoData}" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-top:8px;" />`:''}${valHtml(d)}</div>`).join('')}
+  `).join('') || '<div class="muted" style="text-align:center;padding:24px;">Nenhum registro no diário.</div>';
+}
+
+function renderSaude() {
+  const el = document.getElementById('saudeContent');
+  if (saudeTab === 'peso') {
+    const asc = [...state.weights].sort((a,b)=>a.date.localeCompare(b.date));
+    let svg = '';
+    if (asc.length>=2) {
+      const W=360,H=100,pad=18,vals=asc.map(x=>Number(x.kg)),min=Math.min(...vals)-0.2,max=Math.max(...vals)+0.2;
+      const pts = asc.map((d,i)=>({x:pad+(i/(asc.length-1))*(W-pad*2),y:H-pad-((Number(d.kg)-min)/(max-min||1))*(H-pad*2)}));
+      svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100px;background:var(--glass-strong);border-radius:12px;margin-bottom:10px;"><polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />${pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--teal)" />`).join('')}</svg>`;
+    }
+    el.innerHTML = `<div class="row" style="margin-bottom:8px;"><span class="title">Pesagens</span><button class="btn primary" onclick="editWeight()">+ Peso</button></div>${svg}` +
+      [...state.weights].sort((a,b)=>b.date.localeCompare(a.date)).map(w => `<div class="card"><div class="row"><span class="tag teal">${fmtDate(w.date)}</span><button class="btn" onclick="editWeight('${w.id}')">Editar</button></div><strong style="font-size:15px;">${String(w.kg).replace('.',',')} kg</strong> <span class="muted">${esc(w.note)}</span>${valHtml(w)}</div>`).join('');
+  } else if (saudeTab === 'meds') {
+    el.innerHTML = `<div class="row" style="margin-bottom:8px;"><span class="title">Medicações</span><button class="btn primary" onclick="editMed()">+ Medicação</button></div>` +
+      state.medications.map(m => `<div class="card"><div class="row"><div><span class="tag ${m.status==='Ativo'?'teal':m.status==='SOS'?'amber':'red'}">${esc(m.status)}</span> <span class="tag">${esc(m.shift)}</span></div><button class="btn" onclick="editMed('${m.id}')">Editar</button></div><strong>${esc(m.name)} (${esc(m.dose)})</strong><div class="muted">${esc(m.frequency)}</div>${valHtml(m)}</div>`).join('');
+  } else if (saudeTab === 'vac') {
+    el.innerHTML = `<div class="row" style="margin-bottom:8px;"><span class="title">Vacinas</span><button class="btn primary" onclick="editVac()">+ Vacina</button></div>` +
+      state.vaccines.map(v => `<div class="card"><div class="row"><span class="tag blue">${fmtDate(v.date)}</span><button class="btn" onclick="editVac('${v.id}')">Editar</button></div><strong>${esc(v.name)}</strong><div class="muted">${esc(v.vet)} • Lote ${esc(v.batch)}</div>${valHtml(v)}</div>`).join('');
+  } else {
+    el.innerHTML = `<div class="row" style="margin-bottom:8px;"><span class="title">Parasitas</span><button class="btn primary" onclick="editPar()">+ Dose</button></div>` +
+      state.parasites.map(p => `<div class="card"><div class="row"><span class="tag teal">${fmtDate(p.date)}</span><button class="btn" onclick="editPar('${p.id}')">Editar</button></div><strong>${esc(p.product)}</strong><div class="muted">Ideal ${esc(p.doseIdeal)} / Real ${esc(p.doseReal)}</div>${valHtml(p)}</div>`).join('');
+  }
+}
+
+function renderNutri() {
+  const cls = s => s==='Ativa'?'teal':(s==='Em observação'?'amber':'red');
+  document.getElementById('dietsList').innerHTML = state.diets.map(d => `<div class="card"><div class="row"><div><span class="tag ${cls(d.status)}">${esc(d.status)}</span> <strong>${esc(d.title)}</strong></div><button class="btn" onclick="editDiet('${d.id}')">Editar</button></div><div class="muted" style="margin-top:4px;">${esc(d.dailyGrams)} • ${esc(d.portions)} • ${esc(d.prescriber)}<br>${esc(d.details)}</div>${valHtml(d)}</div>`).join('');
+  document.getElementById('restrictionsList').innerHTML = state.restrictions.map(r => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border);"><div><span class="tag ${r.level==='Observação'?'amber':'red'}">${esc(r.level)}</span> <strong>${esc(r.item)}</strong><div class="muted">${esc(r.reason)}</div>${valHtml(r)}</div><button class="btn" onclick="editRestriction('${r.id}')">Editar</button></div>`).join('');
+  document.getElementById('foodLogsList').innerHTML = state.foodLogs.map(f => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border);"><div><strong>${esc(f.food)}</strong><div class="muted">${fmtDate(f.date)} • ${esc(f.qty)} • ${esc(f.reaction)}</div>${valHtml(f)}</div><button class="btn" onclick="editFoodLog('${f.id}')">Editar</button></div>`).join('');
+}
+
+function switchTab(t){ currentTab=t; document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById('view-'+t).classList.add('active'); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.t===t)); }
+function setHomeTab(t,b){ homeTab=t; document.querySelectorAll('#homeTabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderHome(); }
+function setSaudeTab(t,b){ saudeTab=t; document.querySelectorAll('#saudeTabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderSaude(); }
+function setDiaryFilter(f,b){ diaryFilter=f; document.querySelectorAll('#diaryTabs button').forEach(x=>x.classList.remove('active')); if(b)b.classList.add('active'); renderDiary(); }
+function flipCard(){ flipped=!flipped; document.getElementById('metalCard').style.transform=`rotateY(${flipped?180:0}deg)`; }
+function toggleCheck(id){ const r=state.routineChecks.find(x=>x.id===id); if(r){ r.done=!r.done; saveState(); } }
+function stepSos(d){ state.sosMed.countToday=Math.max(0,(state.sosMed.countToday||0)+d); saveState(); }
+function openSheet(t,h){ document.getElementById('sheetTitle').textContent=t; document.getElementById('sheetBody').innerHTML=h; document.getElementById('backdrop').classList.add('open'); }
+function closeSheet(){ document.getElementById('backdrop').classList.remove('open'); }
+
+function openContextAdd(){
+  if (currentTab==='diario') return editDiary();
+  if (currentTab==='nutri') return editDiet();
+  if (currentTab==='saude') return saudeTab==='peso'?editWeight():saudeTab==='meds'?editMed():saudeTab==='vac'?editVac():editPar();
+  editAgenda();
+}
+
+function openSosSheet(){
+  openSheet('🩺 SOS & Contatos Médicos', state.contacts.map(c => `<div class="card"><div class="row"><strong>${esc(c.name)}</strong><a class="btn primary" style="text-decoration:none;" href="tel:${esc(c.phone.replace(/\D/g,''))}">${esc(c.phone)}</a></div><div class="muted">${esc(c.role)} • ${esc(c.address||'')}</div></div>`).join('') + `<button class="btn" style="width:100%;" onclick="editContact()">+ Adicionar Contato</button>`);
+}
+
+function openControlCenter(){
+  const cfg = JSON.parse(localStorage.getItem(SYNC_KEY)||'{}');
+  const isDark = document.documentElement.dataset.theme==='dark';
+  openSheet('⚙️ Central de Controle', `
+    <div class="card">
+      <div class="row"><span class="title">Aparência</span><button class="btn" onclick="toggleTheme();openControlCenter();">${isDark?'☀️ Mudar para Claro':'🌙 Mudar para Escuro'}</button></div>
+    </div>
+    <div class="card">
+      <div class="title" style="margin-bottom:6px;">Backup Local (JSON)</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="exportJson()">⬇️ Exportar</button>
+        <button class="btn" onclick="document.getElementById('impJson').click()">⬆️ Importar</button>
+      </div>
+      <input type="file" id="impJson" accept=".json" style="display:none;" onchange="importJson(event)" />
+    </div>
+    <div class="card">
+      <div class="title" style="margin-bottom:6px;">Sincronização (Supabase)</div>
+      <div class="field"><label>URL</label><input id="s_url" value="${esc(cfg.url||'')}" placeholder="https://xxx.supabase.co" /></div>
+      <div class="field"><label>Anon / Publishable Key</label><input id="s_key" value="${esc(cfg.key||'')}" /></div>
+      <div class="field"><label>Sala</label><input id="s_room" value="${esc(cfg.room||'cookie-familia')}" /></div>
+      <button class="btn primary" style="width:100%;" onclick="localStorage.setItem(SYNC_KEY,JSON.stringify({url:s_url.value.trim(),key:s_key.value.trim(),room:s_room.value.trim()}));toast('Sync salvo!');">Salvar Config Sync</button>
+    </div>
+    <button class="btn danger" style="width:100%;" onclick="if(confirm('Restaurar dados padrão?')){state=structuredClone(SEED);closeSheet();saveState();}">Restaurar Padrão</button>
+  `);
+}
+function toggleTheme(){ const n=document.documentElement.dataset.theme==='dark'?'light':'dark'; document.documentElement.dataset.theme=n; }
+
+function compressImage(file, maxW, cb) {
+  const rd = new FileReader();
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, maxW / img.width);
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.width*sc); cv.height = Math.round(img.height*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      cb(cv.toDataURL('image/jpeg', 0.8));
+    };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function uploadPetPhoto(e){ const f=e.target.files?.[0]; if(!f)return; compressImage(f, 700, url=>{ state.profile.photoUrl=url; saveState(); toast('Foto do card atualizada!'); }); }
+
+function exportJson(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})); a.download=`cookiecare-${new Date().toISOString().slice(0,10)}.json`; a.click(); }
+function importJson(e){ const f=e.target.files?.[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ state=Object.assign(structuredClone(SEED),JSON.parse(r.result)); closeSheet(); saveState(); toast('Importado!'); }catch{ toast('JSON inválido.'); } }; r.readAsText(f); }
+
+function valBlock(it){ return `<div class="field"><label><input type="checkbox" id="f_rev" ${it.review?'checked':''} style="width:auto;" /> Divergência / revisão</label></div><div class="field"><label>Observação de validação</label><input id="f_val" value="${esc(it.validationNote||'')}" /></div>`; }
+function foot(col,id,isNew){ return `<div class="btn-row">${!isNew?`<button class="btn danger" onclick="delItem('${col}','${id}')">Excluir</button>`:''}<button class="btn primary" onclick="submitEntity('${col}','${id}')">Salvar</button></div>`; }
+function delItem(col,id){ state[col]=state[col].filter(x=>x.id!==id); closeSheet(); saveState(); }
+function upsert(col,obj){ const i=state[col].findIndex(x=>x.id===obj.id); if(i>=0)state[col][i]=obj; else state[col].unshift(obj); closeSheet(); saveState(); toast('Salvo!'); }
+
+function editDiary(id){
+  const it = state.diary.find(x=>x.id===id) || { id:'d'+Date.now(), date:new Date().toISOString().slice(0,10), category:'consulta', title:'', summary:'', photoData:'', review:false, validationNote:'' };
+  openSheet('Entrada do Diário', `
+    <div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f1" value="${esc(it.date)}" /></div><div class="field"><label>Categoria</label><select id="f2"><option value="consulta" ${it.category==='consulta'?'selected':''}>Consulta</option><option value="episodio" ${it.category==='episodio'?'selected':''}>Crise / Sintoma</option><option value="exame" ${it.category==='exame'?'selected':''}>Exame</option><option value="passeio" ${it.category==='passeio'?'selected':''}>Passeio</option></select></div></div>
+    <div class="field"><label>Anexar foto (pré-preenchimento assistido + validação)</label><input type="file" accept="image/*" id="d_photo_in" onchange="onDiaryPhoto(event)" /><input type="hidden" id="f_photo" value="${esc(it.photoData||'')}" /></div>
+    <div class="field"><label>Título</label><input id="f3" value="${esc(it.title)}" /></div>
+    <div class="field"><label>Resumo</label><textarea id="f4">${esc(it.summary)}</textarea></div>
+    ${valBlock(it)}${foot('diary',it.id,!id)}
+  `);
+}
+function onDiaryPhoto(e){
+  const f=e.target.files?.[0]; if(!f)return;
+  compressImage(f, 900, dataUrl=>{
+    document.getElementById('f_photo').value = dataUrl;
+    const baseName = f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+    if (!document.getElementById('f3').value) document.getElementById('f3').value = `Registro fotográfico: ${baseName}`;
+    document.getElementById('f_rev').checked = true;
+    const v = document.getElementById('f_val');
+    if (!v.value) v.value = 'Preenchido a partir de anexo de foto — conferir dados manualmente.';
+    toast('Foto anexada e marcada para validação!');
+  });
+}
+
+function editDiet(id){
+  const it = state.diets.find(x=>x.id===id) || { id:'dt'+Date.now(), title:'', status:'Ativa', dailyGrams:'', portions:'', prescriber:'', details:'' };
+  openSheet('Dieta', `<div class="field"><label>Título</label><input id="f1" value="${esc(it.title)}" /></div><div class="grid-2"><div class="field"><label>Status</label><select id="f2"><option ${it.status==='Ativa'?'selected':''}>Ativa</option><option ${it.status==='Em observação'?'selected':''}>Em observação</option><option ${it.status==='Suspensa'?'selected':''}>Suspensa</option></select></div><div class="field"><label>Gramatura</label><input id="f3" value="${esc(it.dailyGrams)}" /></div></div><div class="field"><label>Porções</label><input id="f4" value="${esc(it.portions)}" /></div><div class="field"><label>Detalhes</label><textarea id="f5">${esc(it.details)}</textarea></div>${valBlock(it)}${foot('diets',it.id,!id)}`);
+}
+function editWeight(id){ const it=state.weights.find(x=>x.id===id)||{id:'w'+Date.now(),date:'2026-12-30',kg:2.5,note:''}; openSheet('Peso', `<div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f1" value="${esc(it.date)}" /></div><div class="field"><label>kg</label><input type="number" step="0.01" id="f2" value="${esc(it.kg)}" /></div></div><div class="field"><label>Nota</label><input id="f3" value="${esc(it.note)}" /></div>${valBlock(it)}${foot('weights',it.id,!id)}`); }
+function editMed(id){ const it=state.medications.find(x=>x.id===id)||{id:'m'+Date.now(),name:'',dose:'',frequency:'',shift:'Manhã',status:'Ativo',notes:''}; openSheet('Medicação', `<div class="field"><label>Nome</label><input id="f1" value="${esc(it.name)}" /></div><div class="grid-2"><div class="field"><label>Dose</label><input id="f2" value="${esc(it.dose)}" /></div><div class="field"><label>Status</label><select id="f3"><option ${it.status==='Ativo'?'selected':''}>Ativo</option><option ${it.status==='SOS'?'selected':''}>SOS</option><option ${it.status==='Suspenso'?'selected':''}>Suspenso</option></select></div></div><div class="field"><label>Frequência</label><input id="f4" value="${esc(it.frequency)}" /></div>${valBlock(it)}${foot('medications',it.id,!id)}`); }
+function editVac(id){ const it=state.vaccines.find(x=>x.id===id)||{id:'v'+Date.now(),name:'',date:'2026-12-30',nextDate:'',batch:'',vet:''}; openSheet('Vacina', `<div class="field"><label>Nome</label><input id="f1" value="${esc(it.name)}" /></div><div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f2" value="${esc(it.date)}" /></div><div class="field"><label>Lote</label><input id="f3" value="${esc(it.batch)}" /></div></div><div class="field"><label>Veterinário</label><input id="f4" value="${esc(it.vet)}" /></div>${valBlock(it)}${foot('vaccines',it.id,!id)}`); }
+function editPar(id){ const it=state.parasites.find(x=>x.id===id)||{id:'p'+Date.now(),product:'',date:'2026-12-30',doseIdeal:'',doseReal:'',nextDate:''}; openSheet('Parasita', `<div class="field"><label>Produto</label><input id="f1" value="${esc(it.product)}" /></div><div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f2" value="${esc(it.date)}" /></div><div class="field"><label>Ideal</label><input id="f3" value="${esc(it.doseIdeal)}" /></div></div><div class="field"><label>Real</label><input id="f4" value="${esc(it.doseReal)}" /></div>${valBlock(it)}${foot('parasites',it.id,!id)}`); }
+function editAgenda(id){ const it=state.agenda.find(x=>x.id===id)||{id:'ag'+Date.now(),date:'2026-12-30',title:'',place:'',notes:''}; openSheet('Compromisso', `<div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f1" value="${esc(it.date)}" /></div><div class="field"><label>Local</label><input id="f2" value="${esc(it.place)}" /></div></div><div class="field"><label>Título</label><input id="f3" value="${esc(it.title)}" /></div><div class="field"><label>Notas</label><input id="f4" value="${esc(it.notes)}" /></div>${valBlock(it)}${foot('agenda',it.id,!id)}`); }
+function editRoutine(id){ const it=state.routineChecks.find(x=>x.id===id)||{id:'rc'+Date.now(),shift:'Manhã',title:'',detail:'',done:false}; openSheet('Checklist', `<div class="field"><label>Turno</label><select id="f1"><option ${it.shift==='Manhã'?'selected':''}>Manhã</option><option ${it.shift==='Tarde'?'selected':''}>Tarde</option><option ${it.shift==='Noite'?'selected':''}>Noite</option></select></div><div class="field"><label>Título</label><input id="f2" value="${esc(it.title)}" /></div><div class="field"><label>Detalhe</label><input id="f3" value="${esc(it.detail)}" /></div>${valBlock(it)}${foot('routineChecks',it.id,!id)}`); }
+function editRestriction(id){ const it=state.restrictions.find(x=>x.id===id)||{id:'r'+Date.now(),item:'',level:'Proibido',reason:''}; openSheet('Restrição', `<div class="field"><label>Item</label><input id="f1" value="${esc(it.item)}" /></div><div class="field"><label>Nível</label><select id="f2"><option ${it.level==='Proibido'?'selected':''}>Proibido</option><option ${it.level==='Observação'?'selected':''}>Observação</option></select></div><div class="field"><label>Motivo</label><input id="f3" value="${esc(it.reason)}" /></div>${valBlock(it)}${foot('restrictions',it.id,!id)}`); }
+function editFoodLog(id){ const it=state.foodLogs.find(x=>x.id===id)||{id:'fl'+Date.now(),date:'2026-12-30',food:'',qty:'',reaction:''}; openSheet('Alimentação', `<div class="field"><label>Alimento</label><input id="f1" value="${esc(it.food)}" /></div><div class="grid-2"><div class="field"><label>Data</label><input type="date" id="f2" value="${esc(it.date)}" /></div><div class="field"><label>Qtd</label><input id="f3" value="${esc(it.qty)}" /></div></div><div class="field"><label>Reação</label><input id="f4" value="${esc(it.reaction)}" /></div>${valBlock(it)}${foot('foodLogs',it.id,!id)}`); }
+function editContact(id){ const it=state.contacts.find(x=>x.id===id)||{id:'c'+Date.now(),name:'',role:'',phone:'',address:''}; openSheet('Contato Médico', `<div class="field"><label>Nome</label><input id="f1" value="${esc(it.name)}" /></div><div class="grid-2"><div class="field"><label>Especialidade</label><input id="f2" value="${esc(it.role)}" /></div><div class="field"><label>Telefone</label><input id="f3" value="${esc(it.phone)}" /></div></div><div class="field"><label>Endereço</label><input id="f4" value="${esc(it.address||'')}" /></div>${valBlock(it)}${foot('contacts',it.id,!id)}`); }
+
+function submitEntity(col,id){
+  const v=x=>document.getElementById(x)?.value??'';
+  const review=document.getElementById('f_rev').checked;
+  const validationNote=document.getElementById('f_val').value.trim();
+  const prev=state[col].find(x=>x.id===id)||{};
+  const map={
+    diary:{...prev,id,date:v('f1'),category:v('f2'),title:v('f3'),summary:v('f4'),photoData:v('f_photo')},
+    diets:{...prev,id,title:v('f1'),status:v('f2'),dailyGrams:v('f3'),portions:v('f4'),details:v('f5')},
+    weights:{...prev,id,date:v('f1'),kg:parseFloat(v('f2'))||0,note:v('f3')},
+    medications:{...prev,id,name:v('f1'),dose:v('f2'),status:v('f3'),frequency:v('f4')},
+    vaccines:{...prev,id,name:v('f1'),date:v('f2'),batch:v('f3'),vet:v('f4')},
+    parasites:{...prev,id,product:v('f1'),date:v('f2'),doseIdeal:v('f3'),doseReal:v('f4')},
+    agenda:{...prev,id,date:v('f1'),place:v('f2'),title:v('f3'),notes:v('f4')},
+    routineChecks:{...prev,id,shift:v('f1'),title:v('f2'),detail:v('f3')},
+    restrictions:{...prev,id,item:v('f1'),level:v('f2'),reason:v('f3')},
+    foodLogs:{...prev,id,food:v('f1'),date:v('f2'),qty:v('f3'),reaction:v('f4')},
+    contacts:{...prev,id,name:v('f1'),role:v('f2'),phone:v('f3'),address:v('f4')}
+  };
+  upsert(col,{...map[col],review,validationNote});
+}
+
+renderAll();
+</script>
+</body>
+</html>
